@@ -174,3 +174,45 @@ Propósito: Indicar que el servidor falló al procesar una petición válida
 
 Ejemplo: 500 Internal Server Error - Error genérico del servidor
 
+## Pregunta 4: Las Promesas (La solución elegante)
+
+* **4.1.** ¿Qué es una **Promesa (`Promise`)** en JavaScript? Describe detalladamente sus tres estados posibles: `pending`, `fulfilled` y `rejected`.
+* **4.2.** ¿Cómo resuelven las promesas el problema del "Callback Hell"? Explica el papel que juegan los métodos `.then()`, `.catch()` y `.finally()` en el manejo de una promesa.
+
+**DESAROLLO:**
+
+**4.1.** ¿Qué es una Promesa?
+Una Promise es un objeto que representa la eventual finalización (o falla) de una operación asíncrona y su resultado value.
+
+Tres estados:
+
+pending: Estado inicial, ni cumplida ni rechazada
+
+fulfilled: La operación se completó exitosamente
+
+rejected: La operación falló
+
+**4.2.** ¿Cómo resuelven el Callback Hell?
+Métodos clave:
+
+.then(): Maneja el caso de éxito (fulfilled)
+
+.catch(): Maneja el caso de error (rejected)
+
+.finally(): Se ejecuta siempre, sin importar el resultado
+
+**Ejemplo de solución:**
+leerArchivo('archivo1.txt')
+    .then(data1 => procesarData(data1))
+    .then(resultado1 => escribirArchivo('resultado1.txt', resultado1))
+    .then(() => leerArchivo('archivo2.txt'))
+    .then(data2 => procesarData(data2))
+    .catch(error => console.error('Error en el proceso:', error))
+    .finally(() => console.log('Proceso completado'));
+
+
+
+
+
+
+
