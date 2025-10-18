@@ -211,7 +211,68 @@ leerArchivo('archivo1.txt')
     .finally(() => console.log('Proceso completado'));
 
 
+### Pregunta 5: Async/Await (Azúcar sintáctico)
 
+* **5.1.** ¿Qué son las palabras clave **`async`** y **`await`**? ¿Qué problema vienen a solucionar o mejorar en comparación con el uso de `.then()` y `.catch()`?
+* **5.2.** A menudo se dice que `async/await` es "azúcar sintáctico" sobre las Promesas. ¿Qué significa esta afirmación? Explícalo con tus palabras.
+* **5.3.** Tomando como base el código que creaste para la pregunta 4.3, reescríbelo utilizando la sintaxis `async/await` y un bloque `try...catch` para manejar tanto el caso de éxito como el de error.
+
+**DESARROLLO**
+**5.1.** ¿Qué son async y await?
+async y await son palabras clave que permiten escribir código asíncrono de manera síncrona, haciendo el código más legible y fácil de mantener.
+
+Problemas que resuelven:
+
+Legibilidad: Código más claro y secuencial
+
+Manejo de errores: Usando try/catch tradicional
+
+Depuración: Más fácil de seguir en el debugger
+
+**5.2.** "Azúcar sintáctico" sobre Promesas
+Significa que async/await no añade nueva funcionalidad, sino que proporciona una sintaxis más clara y fácil de usar para trabajar con promesas.
+
+**Ejemplo comparativo:**
+// Con .then()
+function obtenerUsuario() {
+    return fetch('/api/usuario')
+        .then(response => response.json())
+        .then(usuario => console.log(usuario))
+        .catch(error => console.error(error));
+}
+
+// Con async/await (más legible)
+async function obtenerUsuario() {
+    try {
+        const response = await fetch('/api/usuario');
+        const usuario = await response.json();
+        console.log(usuario);
+    } catch (error) {
+        console.error(error);
+    }
+}
+**5.3.** Ejemplo con async/await y try/catch
+async function procesoCompleto() {
+    try {
+        // Operaciones secuenciales y legibles
+        const data1 = await leerArchivo('archivo1.txt');
+        const resultado1 = await procesarData(data1);
+        await escribirArchivo('resultado1.txt', resultado1);
+        
+        const data2 = await leerArchivo('archivo2.txt');
+        const resultado2 = await procesarData(data2);
+        await escribirArchivo('resultado2.txt', resultado2);
+        
+        console.log('Proceso completado exitosamente');
+    } catch (error) {
+        console.error('Error en el proceso:', error);
+    } finally {
+        console.log('Limpieza de recursos');
+    }
+}
+
+// Llamada a la función async
+procesoCompleto();
 
 
 
