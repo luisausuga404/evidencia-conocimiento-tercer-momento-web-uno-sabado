@@ -23,6 +23,10 @@ Este error ocurre cuando el call stack excede su tamaño máximo, generalmente p
 
 contarHastaInfinito(1);
 
+
+
+
+
 ### Pregunta 2: Los Callbacks
 
 * **2.1.** ¿Qué es un **"callback"** en JavaScript? Explica con tus propias palabras para qué se utilizaban principalmente en el contexto asíncrono.
@@ -73,4 +77,100 @@ function procesoCompleto() {
 *Mantenimiento: Complicado modificar o agregar funcionalidades
 *Manejo de errores: Repetitivo y propenso a errores
 *Depuración: Difícil rastrear errores en callbacks profundos
+
+
+
+
+### Pregunta 3: El Mundo de las APIs 
+
+* **3.1.** ¿Qué es una **API** ? Explícalo de forma sencilla, como si se lo estuvieras explicando a alguien que no es programador.
+* **3.2.** ¿Qué es una **API REST**? Describe brevemente sus características principales o principios.
+* **3.3.** ¿Qué es un **Endpoint**? En el contexto de la API de Rick and Morty (`https://rickandmortyapi.com/api/character/2`), ¿qué parte de la URL representa el endpoint y qué información específica esperarías obtener de él?
+* **3.4.** ¿Para qué sirve una herramienta como **Postman** o **Thunder Client** (la extensión de VS Code)? Describe su función principal en el desarrollo de software.
+* **3.5. Códigos de Estado HTTP:** Investiga y explica qué representa cada una de las siguientes familias de códigos de estado. Para cada familia, menciona al menos un ejemplo de código específico y lo que significa. 🆕
+    * **Codigos (100-199):** ¿Cuál es su propósito general?, ¿Qué indican este tipo de respuestas?
+    * **Codigos (200-299):** ¿Cuál es su propósito general?, ¿Qué indican este tipo de respuestas?
+    * **Codigos (300-399):** ¿Cuál es su propósito general?, ¿Qué indican este tipo de respuestas?
+    * **Codigos (400-499):** ¿Cuál es su propósito general?, ¿Qué indican este tipo de respuestas?
+    * **Codigos (500-599):** ¿Cuál es su propósito general?, ¿Qué indican este tipo de respuestas?
+
+**Desarrollo**
+* **3.1.** ¿Qué es una API?
+Una API (Application Programming Interface) es como un menú de restaurante:
+
+El menú te dice qué platos puedes pedir (funciones disponibles)
+
+Te indica cómo pedirlos (parámetros requeridos)
+
+Te muestra qué recibirás (respuesta esperada)
+
+Pero no ves cómo se cocina la comida (implementación interna)
+
+**3.2.** ¿Qué es una API REST?
+REST (Representational State Transfer) es un estilo arquitectónico para APIs con estas características:
+
+Stateless: Cada petición contiene toda la información necesaria
+
+Client-Server: Separación clara entre cliente y servidor
+
+Cacheable: Las respuestas pueden ser cacheadas
+
+Interfaz uniforme: Métodos HTTP estándar (GET, POST, PUT, DELETE)
+
+Sistema en capas: Arquitectura escalable
+
+**3.3.** ¿Qué es un Endpoint?
+Un endpoint es una URL específica que proporciona acceso a un recurso o funcionalidad particular de una API.
+
+En https://rickandmortyapi.com/api/character/2:
+
+Endpoint: /api/character/2
+
+Información esperada: Los datos específicos del personaje con ID 2 (Morty Smith)
+
+**3.4.** ¿Para qué sirve Postman o Thunder Client?
+Son herramientas para probar, desarrollar y documentar APIs:
+
+Enviar peticiones HTTP sin necesidad de escribir código frontend
+
+Probar diferentes métodos (GET, POST, PUT, DELETE)
+
+Configurar headers y parámetros fácilmente
+
+Guardar y organizar peticiones frecuentes
+
+Automatizar testing de APIs
+
+Generar documentación automáticamente
+
+**3.5.** Códigos de Estado HTTP
+🔵 100-199 (Respuestas informativas):
+
+Propósito: Indicar que la petición fue recibida y continúa procesándose
+
+Ejemplo: 100 Continue - El servidor está listo para recibir el cuerpo de la petición
+
+🟢 200-299 (Respuestas exitosas):
+
+Propósito: Indicar que la petición fue recibida, entendida y aceptada correctamente
+
+Ejemplo: 200 OK - La petición fue exitosa
+
+🟡 300-399 (Redirecciones):
+
+Propósito: Indicar que se necesita acción adicional para completar la petición
+
+Ejemplo: 301 Moved Permanently - El recurso se movió permanentemente a otra URL
+
+🔴 400-499 (Errores del cliente):
+
+Propósito: Indicar que el cliente cometió un error en la petición
+
+Ejemplo: 404 Not Found - El recurso solicitado no existe
+
+🟣 500-599 (Errores del servidor):
+
+Propósito: Indicar que el servidor falló al procesar una petición válida
+
+Ejemplo: 500 Internal Server Error - Error genérico del servidor
 
